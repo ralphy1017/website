@@ -1,14 +1,14 @@
 {
   "meta": {
     "orcid": "0000-0002-6150-833X",
-    "updated": "2026-11-27T16:23:59.815726+00:00",
+    "updated": "2026-11-28T15:16:50.972373+00:00",
     "source": "NASA ADS"
   },
   "stats": {
     "total_papers": 32,
     "refereed_papers": 32,
     "first_author_papers": 1,
-    "total_citations": 648,
+    "total_citations": 652,
     "first_author_citations": 9,
     "h_index": 13,
     "h_index_first_author": 1,
@@ -59,7 +59,7 @@
       "bibcode": "2026ApJ..1012..165S",
       "doi": "10.3847/1538-4357/aeaee2",
       "arxiv": "2609.24963",
-      "citations": 0,
+      "citations": 1,
       "doctype": "article",
       "refereed": true,
       "first_author": false,
@@ -98,7 +98,7 @@
       "bibcode": "2026ApJ..1012...89C",
       "doi": "10.3847/1538-4357/aeb121",
       "arxiv": "2610.08920",
-      "citations": 0,
+      "citations": 1,
       "doctype": "article",
       "refereed": true,
       "first_author": false,
@@ -432,7 +432,7 @@
       "bibcode": "2026ApJ..1000....6O",
       "doi": "10.3847/1538-4357/ae4512",
       "arxiv": "2510.18231",
-      "citations": 11,
+      "citations": 13,
       "doctype": "article",
       "refereed": true,
       "first_author": false,
