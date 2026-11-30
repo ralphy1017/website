@@ -1,19 +1,19 @@
 {
   "meta": {
     "orcid": "0000-0002-6150-833X",
-    "updated": "2026-11-29T15:18:34.138532+00:00",
+    "updated": "2026-11-30T18:47:04.960360+00:00",
     "source": "NASA ADS"
   },
   "stats": {
     "total_papers": 32,
     "refereed_papers": 32,
     "first_author_papers": 1,
-    "total_citations": 658,
+    "total_citations": 660,
     "first_author_citations": 9,
     "h_index": 13,
     "h_index_first_author": 1,
     "i10_index": 14,
-    "total_coauthors": 355
+    "total_coauthors": 354
   },
   "papers": [
     {
@@ -41,7 +41,7 @@
         "Cohen, Seth H.",
         "Honor, Rachel",
         "Summers, Jake",
-        "Silva, Jordan C. J. D'",
+        "D'Silva, Jordan C. J.",
         "Laha, Sibasish",
         "Coe, Dan",
         "Conselice, Christopher J.",
@@ -752,7 +752,7 @@
       "bibcode": "2025ApJ...995...43A",
       "doi": "10.3847/1538-4357/ae07db",
       "arxiv": "2404.10751",
-      "citations": 81,
+      "citations": 82,
       "doctype": "article",
       "refereed": true,
       "first_author": false,
@@ -959,7 +959,7 @@
       "bibcode": "2025MNRAS.540..774D",
       "doi": "10.1093/mnras/staf638",
       "arxiv": "2407.09472",
-      "citations": 104,
+      "citations": 105,
       "doctype": "article",
       "refereed": true,
       "first_author": false,
