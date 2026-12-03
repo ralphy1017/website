@@ -3,16 +3,79 @@
     "author_query": "Ortiz, Rafael",
     "category": "astro-ph",
     "cross_list": true,
-    "updated": "2026-11-30T18:47:05.536335+00:00",
+    "updated": "2026-12-03T06:41:20.527264+00:00",
     "source": "arXiv API"
   },
   "stats": {
-    "total_preprints": 45,
+    "total_preprints": 47,
     "first_author_preprints": 2,
     "published_preprints": 11,
     "crosslist_preprints": 0
   },
   "papers": [
+    {
+      "arxiv_id": "2612.00734v1",
+      "title": "Modeling JWST NIRCam Imaging Completeness for SKYSURF-IR",
+      "authors": [
+        "Kamran Oskouie",
+        "Seth H. Cohen",
+        "Timothy Carleton",
+        "Rogier A. Windhorst",
+        "Rolf A. Jansen",
+        "S. P. Willner",
+        "Rafael Ortiz",
+        "Brenda Frye",
+        "Zachary Goisman",
+        "Massimo Ricotti",
+        "Christopher N. A. Willmer"
+      ],
+      "year": 2026,
+      "published": "2026-12-01T02:13:55Z",
+      "updated": "2026-12-01T02:13:55Z",
+      "abstract": "The fraction of sources in a field that can be reliably detected at a given flux and signal-to-noise level, known as completeness, is a critical measure for interpreting galaxy number counts and constraining the integrated galaxy light (IGL) used to estimate the Extragalactic Background Light (EBL). We report completeness for the James Webb Space Telescope (JWST) NIRCam imaging sampled from the fu",
+      "categories": [
+        "astro-ph.IM",
+        "astro-ph.GA"
+      ],
+      "primary_category": "astro-ph.IM",
+      "is_crosslist": false,
+      "doi": null,
+      "journal_ref": null,
+      "comment": "17 pages, 12 figures, 3 tables. Submitted to PASP",
+      "first_author": false,
+      "arxiv_url": "https://arxiv.org/abs/2612.00734v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.00734v1"
+    },
+    {
+      "arxiv_id": "2611.38667v1",
+      "title": "SKYSURF-IR: The Effect of Source Crowding on Faint Galaxy Completeness in JADES",
+      "authors": [
+        "Kendall Johnston",
+        "Logan R. Conrad",
+        "Darby Kramer",
+        "Timothy Carleton",
+        "Kamran Oskouie",
+        "Rachel Honor",
+        "Rafael Ortiz",
+        "Seth H. Cohen",
+        "Rogier A. Windhorst"
+      ],
+      "year": 2026,
+      "published": "2026-11-28T09:02:03Z",
+      "updated": "2026-11-28T09:02:03Z",
+      "abstract": "SKYSURF-IR is an archival project that uses the James Webb Space Telescope (JWST) to measure diffuse light in the near-infrared, as a follow-up to the Hubble Space Telescope's project SKYSURF. SKYSURF concluded an underestimation of sky-surface brightness values. One cause could be an underprediction of the Integrated Galaxy Light (IGL), resulting from the extrapolated faint galaxy counts. In this",
+      "categories": [
+        "astro-ph.GA"
+      ],
+      "primary_category": "astro-ph.GA",
+      "is_crosslist": false,
+      "doi": null,
+      "journal_ref": null,
+      "comment": "9 pages, 4 figures",
+      "first_author": false,
+      "arxiv_url": "https://arxiv.org/abs/2611.38667v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.38667v1"
+    },
     {
       "arxiv_id": "2611.20358v1",
       "title": "Tracing the Luminosity Evolution of Globular Cluster Systems with JWST: MACS J1149.5+2223 at z=0.544",
@@ -705,8 +768,8 @@
       "pdf_url": "https://arxiv.org/pdf/2605.17040v2"
     },
     {
-      "arxiv_id": "2605.00822v1",
-      "title": "PEARLS: Two Distinct Populations of AGN Hosts Moving Between Star Formation and Quiescence",
+      "arxiv_id": "2605.00822v2",
+      "title": "PEARLS: Distinct Star-Forming Properties of the Host Galaxies of NIRCam-Selected AGN",
       "authors": [
         "Gibson B. Bowling",
         "Rafael Ortiz",
@@ -715,9 +778,9 @@
         "Timothy Carleton",
         "Rogier A. Windhorst",
         "Rolf A. Jansen",
+        "Kevin S. Croker",
         "Christopher N. A. Willmer",
         "W. Peter Maksym",
-        "Anton M. Koekemoer",
         "Madeline A. Marshall",
         "Rosalia O'Brien",
         "Payaswini Saikia",
@@ -743,8 +806,8 @@
       ],
       "year": 2026,
       "published": "2026-05-01T17:58:37Z",
-      "updated": "2026-05-01T17:58:37Z",
-      "abstract": "We present the results of AGN--host-galaxy decomposition using JWST/NIRCam, HST/ACS, and HST/WFC3 imaging of the North Ecliptic Pole Time Domain Field (NEP-TDF). The light-profiles of 36 NIRCam-selected AGN candidates are modeled for measurement of their point sources, and point source-subtracted host-galaxy emission is used in SED modeling for star formation rate (SFR) estimation. Offsets from th",
+      "updated": "2026-11-30T19:09:02Z",
+      "abstract": "We present the results of AGN--host-galaxy decomposition using JWST/NIRCam, HST/ACS, and HST/WFC3 imaging of the North Ecliptic Pole Time Domain Field (NEP-TDF). The light profiles of 36 NIRCam-selected AGN candidates are modeled for measurement of their point sources, and point source-subtracted host-galaxy emission is used in SED modeling to estimate star-formation rate (SFR). The star formation",
       "categories": [
         "astro-ph.GA"
       ],
@@ -752,10 +815,10 @@
       "is_crosslist": false,
       "doi": null,
       "journal_ref": null,
-      "comment": "24 pages, 9 figures, 4 tables",
+      "comment": "26 pages, 9 figures, 4 tables. Accepted to ApJ",
       "first_author": false,
-      "arxiv_url": "https://arxiv.org/abs/2605.00822v1",
-      "pdf_url": "https://arxiv.org/pdf/2605.00822v1"
+      "arxiv_url": "https://arxiv.org/abs/2605.00822v2",
+      "pdf_url": "https://arxiv.org/pdf/2605.00822v2"
     },
     {
       "arxiv_id": "2603.14480v1",
