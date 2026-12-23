@@ -1,7 +1,7 @@
 {
   "meta": {
     "orcid": "0000-0002-6150-833X",
-    "updated": "2026-12-22T13:43:47.697957+00:00",
+    "updated": "2026-12-23T13:24:52.345226+00:00",
     "source": "NASA ADS"
   },
   "stats": {
@@ -34,7 +34,7 @@
       "journal": "The Astronomical Journal 173 24",
       "bibcode": "2027AJ....173...24H",
       "doi": "10.3847/1538-3881/aec5df",
-      "arxiv": null,
+      "arxiv": "2611.19631",
       "citations": 0,
       "doctype": "article",
       "refereed": true,
@@ -42,7 +42,8 @@
       "abstract": "Inspection of deep JWST images centered on the lensing cluster of galaxies MACS J0454.1-0300 reveals a small, well-resolved stellar system that is clearly in the foreground. Photometric measurements including a color--magnitude diagram and radial profile show that it is a nucleated dwarf early-type galaxy (dE,N) at a distance of ≃60 Mpc and with structurally normal properties. This object (J04:54:",
       "keywords": [
         "Dwarf elliptical galaxies",
-        "James Webb Space Telescope"
+        "James Webb Space Telescope",
+        "Astrophysics of Galaxies"
       ]
     },
     {
@@ -227,7 +228,7 @@
       "bibcode": "2026ApJ..1010..237N",
       "doi": "10.3847/1538-4357/ae8d09",
       "arxiv": "2511.14483",
-      "citations": 26,
+      "citations": 25,
       "doctype": "article",
       "refereed": true,
       "first_author": false,
@@ -1130,7 +1131,7 @@
       "bibcode": "2024ApJ...975...87M",
       "doi": "10.3847/1538-4357/ad7b32",
       "arxiv": "2406.04617",
-      "citations": 23,
+      "citations": 24,
       "doctype": "article",
       "refereed": true,
       "first_author": false,
