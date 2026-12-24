@@ -3,16 +3,53 @@
     "author_query": "Ortiz, Rafael",
     "category": "astro-ph",
     "cross_list": true,
-    "updated": "2026-12-23T13:24:53.070690+00:00",
+    "updated": "2026-12-24T13:32:00.019109+00:00",
     "source": "arXiv API"
   },
   "stats": {
-    "total_preprints": 47,
+    "total_preprints": 48,
     "first_author_preprints": 2,
     "published_preprints": 11,
     "crosslist_preprints": 0
   },
   "papers": [
+    {
+      "arxiv_id": "2612.39760v1",
+      "title": "JWST weak-lensing analysis pipeline (JEWELS) and its application to seven galaxy clusters imaged for the PEARLS and UNCOVER surveys",
+      "authors": [
+        "Miriam Golubchik",
+        "Ron Peled",
+        "Adi Zitrin",
+        "Rogier A. Windhorst",
+        "Rafael Ortiz",
+        "Anton M. Koekemoer",
+        "Jose M. Diego",
+        "Tom J. Broadhurst",
+        "Lukas J. Furtak",
+        "Joseph F. V. Allingham",
+        "Gibson B. Bowling",
+        "Christopher J. Conselice",
+        "Norman A. Grogin",
+        "Richard Pan",
+        "Massimo Ricotti"
+      ],
+      "year": 2026,
+      "published": "2026-12-23T18:59:16Z",
+      "updated": "2026-12-23T18:59:16Z",
+      "abstract": "JWST provides unprecedented weak lensing (WL) capability for studying galaxy clusters. Here we present an optimised pipeline that inverts JWST image distortions into a model-independent map of the projected matter distribution using the Kaiser & Squires technique. The pipeline is particularly well suited to JWST imaging, whose high angular resolution enables more accurate shape measurements, while",
+      "categories": [
+        "astro-ph.CO",
+        "astro-ph.GA"
+      ],
+      "primary_category": "astro-ph.CO",
+      "is_crosslist": false,
+      "doi": null,
+      "journal_ref": null,
+      "comment": "25 pages, 16 figures",
+      "first_author": false,
+      "arxiv_url": "https://arxiv.org/abs/2612.39760v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39760v1"
+    },
     {
       "arxiv_id": "2612.00734v1",
       "title": "Modeling JWST NIRCam Imaging Completeness for SKYSURF-IR",
