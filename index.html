@@ -3,749 +3,356 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
     <title>Rafael Ortiz's Website</title>
-    <style>
-        :root {
-            --bg:      #0a0e1a;
-            --card:    #111827;
-            --text:    #e8edf4;
-            --sub:     #94a3b8;
-            --muted:   #64748b;
-            --blue:    #60a5fa;
-            --violet:  #a78bfa;
-            --green:   #34d399;
-            --orange:  #fb923c;
-            --red:     #f87171;
-            --border:  #1e2d45;
-        }
-
-        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
-        html { scroll-behavior:smooth; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background: transparent;
-            color: var(--text);
-            line-height: 1.7;
-            font-size: 16px;
-        }
-
-        /* PARALLAX BACKGROUND */
-        #parallax-bg {
-            position: fixed;
-            top: -20%;
-            left: 0;
-            width: 100%;
-            height: 140%;
-            background-image: url('AbellS1063.jpg');
-            background-size: cover;
-            background-position: center center;
-            background-repeat: no-repeat;
-            z-index: -2;
-            will-change: transform;
-        }
-        #parallax-overlay {
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            background: rgba(5, 8, 18, 0.75);
-            z-index: -1;
-        }
-
-        /* NAV */
-        nav {
-            position: fixed; top: 0; width: 100%;
-            background: rgba(10,14,26,0.92);
-            backdrop-filter: blur(14px);
-            border-bottom: 1px solid var(--border);
-            z-index: 100;
-        }
-        .nav-inner {
-            max-width: 900px; margin: 0 auto;
-            padding: .85rem 2rem;
-            display: flex; justify-content: space-between; align-items: center;
-        }
-        .nav-brand { font-weight: 700; font-size: 1rem; color: var(--text); }
-        .nav-links { display: flex; gap: 1.5rem; list-style: none; }
-        .nav-links button {
-            background: none; border: none; color: var(--sub);
-            font-size: .88rem; cursor: pointer; padding: .25rem 0;
-            border-bottom: 1.5px solid transparent;
-            transition: color .2s, border-color .2s;
-        }
-        .nav-links button:hover,
-        .nav-links button.on { color: var(--blue); border-bottom-color: var(--blue); }
-
-        /* LAYOUT */
-        .wrap { max-width: 900px; margin: 0 auto; padding: 5.5rem 2rem 5rem; }
-        .page { display: none; animation: up .3s ease; }
-        .page.on { display: block; }
-        @keyframes up { from { opacity:0; transform:translateY(10px) } to { opacity:1; transform:none } }
-
-        /* HOME */
-        .home-hero {
-            display: flex; gap: 2.5rem; align-items: flex-start;
-            padding: 3rem 0 3rem; border-bottom: 1px solid var(--border);
-            margin-bottom: 3rem;
-        }
-        .profile-img {
-            width: 150px; height: 150px; border-radius: 12px;
-            object-fit: cover; flex-shrink: 0;
-            border: 2px solid var(--border);
-            box-shadow: 0 0 24px rgba(96,165,250,.15);
-        }
-        .profile-placeholder {
-            width: 150px; height: 150px; border-radius: 12px; flex-shrink: 0;
-            background: var(--card); border: 2px solid var(--border);
-            display: flex; align-items: center; justify-content: center;
-            font-size: 3.5rem;
-        }
-        .hero-text h1 {
-            font-size: 2.25rem; font-weight: 800; line-height: 1.1; margin-bottom: .4rem;
-            background: linear-gradient(130deg, var(--blue), var(--violet));
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        }
-        .hero-text .role { color: var(--sub); font-size: 1rem; margin-bottom: 1rem; }
-        .hero-text .bio  { color: var(--sub); font-size: .94rem; max-width: 580px; line-height: 1.75; }
-        .links-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
-        .lnk {
-            font-size: .82rem; color: var(--sub); text-decoration: none;
-            padding: .3rem .85rem; border: 1px solid var(--border);
-            border-radius: 6px; transition: all .2s; display: inline-block;
-        }
-        .lnk:hover { color: var(--blue); border-color: var(--blue); }
-
-        .sec-title { font-size: 1.5rem; font-weight: 700; margin-bottom: .35rem; }
-        .sec-sub   { color: var(--muted); font-size: .88rem; margin-bottom: 2rem; }
-
-        /* RESEARCH CARDS */
-        .proj-card {
-            background: var(--card); border: 1px solid var(--border);
-            border-radius: 12px; padding: 1.75rem; margin-bottom: 1.25rem;
-            transition: border-color .25s, transform .25s;
-        }
-        .proj-card:hover { border-color: #2d4a6e; transform: translateY(-2px); }
-        .proj-header { display: flex; align-items: center; gap: .75rem; margin-bottom: .75rem; flex-wrap: wrap; }
-        .proj-icon { font-size: 1.5rem; flex-shrink: 0; }
-        .proj-header h3 { font-size: 1.05rem; font-weight: 700; flex: 1; }
-        .proj-header a {
-            font-size: .78rem; color: var(--blue); text-decoration: none;
-            padding: .2rem .6rem; border: 1px solid rgba(96,165,250,.3); border-radius: 5px;
-            transition: all .2s; white-space: nowrap;
-        }
-        .proj-header a:hover { background: rgba(96,165,250,.1); }
-        .proj-card p { color: var(--text); }
-        .proj-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
-        .ptag {
-            font-size: .72rem; padding: .18rem .6rem;
-            background: rgba(96,165,250,.08); color: var(--blue);
-            border: 1px solid rgba(96,165,250,.18); border-radius: 4px;
-        }
-        .ptag.g { background: rgba(52,211,153,.07); color: var(--green); border-color: rgba(52,211,153,.2); }
-        .ptag.o { background: rgba(251,146,60,.08); color: var(--orange); border-color: rgba(251,146,60,.2); }
-        .ptag.v { background: rgba(167,139,250,.08); color: var(--violet); border-color: rgba(167,139,250,.2); }
-        .ptag.r { background: rgba(248,113,113,.08); color: var(--red); border-color: rgba(248,113,113,.2); }
-
-        /* STATS */
-        .stats-row {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(130px,1fr));
-            gap: .85rem; margin-bottom: 2rem;
-        }
-        .stat {
-            background: var(--card); border: 1px solid var(--border);
-            border-radius: 10px; padding: 1.1rem; text-align: center;
-        }
-        .stat-n {
-            font-size: 2rem; font-weight: 800; line-height: 1;
-            background: linear-gradient(130deg, var(--blue), var(--violet));
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        }
-        .stat-l { color: var(--muted); font-size: .73rem; margin-top: .3rem; }
-
-        /* PUB CONTROLS */
-        .pub-bar {
-            display: flex; gap: .5rem; flex-wrap: wrap;
-            margin-bottom: 1.5rem; align-items: center; justify-content: space-between;
-        }
-        .fbtn {
-            padding: .3rem .8rem; border: 1px solid var(--border);
-            border-radius: 6px; background: none; color: var(--sub);
-            font-size: .82rem; cursor: pointer; transition: all .2s;
-        }
-        .fbtn:hover, .fbtn.on { border-color: var(--blue); color: var(--blue); background: rgba(96,165,250,.07); }
-        .pub-spin { font-size: .75rem; color: var(--muted); display: flex; align-items: center; gap: .4rem; }
-        .spin {
-            width: 12px; height: 12px;
-            border: 2px solid var(--border); border-top-color: var(--blue);
-            border-radius: 50%; animation: spin .7s linear infinite; flex-shrink: 0;
-        }
-        @keyframes spin { to { transform: rotate(360deg) } }
-
-        /* PUBLICATION CARDS */
-        .pub-list { display: flex; flex-direction: column; gap: 1rem; }
-
-        a.pub-card {
-            display: block;
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1.4rem 1.5rem;
-            border-left: 3px solid transparent;
-            text-decoration: none;
-            color: inherit;
-            transition: border-color .25s, transform .25s, box-shadow .25s;
-        }
-        a.pub-card:hover {
-            border-color: #2d4a6e;
-            border-left-color: var(--blue);
-            transform: translateX(4px);
-            box-shadow: 0 4px 24px rgba(0,0,0,.3);
-        }
-        a.pub-card.fa { border-left-color: var(--blue); }
-
-        .pub-title { font-size: .95rem; font-weight: 600; color: var(--text); line-height: 1.55; margin-bottom: .5rem; }
-        .pub-auth  { font-size: .8rem; color: var(--muted); margin-bottom: .5rem; line-height: 1.5; }
-        .pub-auth .me { color: var(--blue); font-weight: 700; }
-        .pub-meta  { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: .6rem; }
-        .pub-jnl   { font-size: .8rem; color: var(--sub); font-style: italic; }
-        .pub-yr    { font-size: .75rem; color: var(--muted); }
-        .bdg       { font-size: .67rem; padding: .12rem .5rem; border-radius: 4px; font-weight: 700; }
-        .b-fa  { background: rgba(96,165,250,.12);  color: var(--blue);   border: 1px solid rgba(96,165,250,.2); }
-        .b-ref { background: rgba(167,139,250,.1);   color: var(--violet); border: 1px solid rgba(167,139,250,.2); }
-        .b-cit { background: rgba(52,211,153,.08);   color: #34d399;       border: 1px solid rgba(52,211,153,.18); }
-        .pub-footer { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; margin-top: .5rem; }
-        .pill {
-            font-size: .73rem; padding: .2rem .65rem;
-            border: 1px solid var(--border); border-radius: 5px;
-            color: var(--muted); background: rgba(255,255,255,.03);
-        }
-        .ads-hint { margin-left: auto; font-size: .73rem; color: var(--muted); opacity: .6; }
-
-        /* CV */
-        .cv-block { margin-bottom: 2.5rem; }
-        .cv-block h3 {
-            font-size: .82rem; font-weight: 700; text-transform: uppercase;
-            letter-spacing: .08em; color: var(--blue);
-            margin-bottom: 1.1rem; padding-bottom: .45rem;
-            border-bottom: 1px solid var(--border);
-        }
-        .cv-row { display: flex; gap: 2rem; margin-bottom: 1.1rem; }
-        .cv-yr { font-size: .8rem; font-weight: 700; color: var(--blue); min-width: 90px; flex-shrink: 0; padding-top: .15rem; }
-        .cv-body h4 { font-size: .95rem; margin-bottom: .15rem; }
-        .cv-body p  { font-size: .87rem; color: var(--sub); line-height: 1.6; }
-        .skill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: .75rem; }
-        .skill-box { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: .9rem 1rem; }
-        .skill-box h4 { font-size: .8rem; font-weight: 700; color: var(--blue); margin-bottom: .6rem; }
-        .stag {
-            font-size: .72rem; padding: .18rem .55rem;
-            background: rgba(255,255,255,.04); color: var(--sub);
-            border: 1px solid var(--border); border-radius: 4px;
-            margin: .15rem; display: inline-block;
-        }
-
-        /* CONTACT */
-        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 1rem; margin-top: 1.5rem; }
-        .ccard { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.4rem; }
-        .ccard h3 { font-size: .9rem; font-weight: 700; color: var(--blue); margin-bottom: .8rem; }
-        .ccard p  { font-size: .88rem; color: var(--sub); margin-bottom: .35rem; line-height: 1.6; }
-        .ccard a  { color: var(--blue); text-decoration: none; }
-        .ccard a:hover { text-decoration: underline; }
-
-        .updated { font-size: .7rem; color: var(--muted); margin-top: 1.25rem; opacity: .6; }
-
-        @media(max-width:640px) {
-            .home-hero { flex-direction: column; gap: 1.5rem; }
-            .hero-text h1 { font-size: 1.75rem; }
-            .cv-row { flex-direction: column; gap: .2rem; }
-            .ads-hint { display: none; }
-        }
-    </style>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/images.js" defer></script>
+    <script src="js/site.js" defer></script>
 </head>
 <body>
 
-<div id="parallax-bg"></div>
-<div id="parallax-overlay"></div>
-
-<nav>
-    <div class="nav-inner">
-        <span class="nav-brand">Rafael Ortiz III</span>
-        <ul class="nav-links">
-            <li><button id="nb-home"         onclick="go('home')">Home</button></li>
-            <li><button id="nb-research"     onclick="go('research')">Research</button></li>
-            <li><button id="nb-publications" onclick="go('publications')">Publications</button></li>
-            <li><button id="nb-cv"           onclick="go('cv')">CV</button></li>
-            <li><button id="nb-contact"      onclick="go('contact')">Contact</button></li>
-        </ul>
+<header class="site-header">
+    <div class="column">
+        <a class="site-name" href="#home">Rafael Ortiz III</a>
+        <nav aria-label="Main">
+            <a href="#home">Home</a>
+            <a href="#research">Research</a>
+            <a href="#publications">Publications</a>
+            <a href="#cv">CV</a>
+            <a href="#contact">Contact</a>
+        </nav>
     </div>
-</nav>
+</header>
 
-<div class="wrap">
+<main>
 
     <!-- HOME -->
-    <div id="page-home" class="page">
-        <div class="home-hero">
-            <img src="me.jpg" alt="Rafael Ortiz III" class="profile-img"
-                onerror="this.outerHTML='<div class=\'profile-placeholder\'>👤</div>'">
-            <div class="hero-text">
-                <h1>Ralph Ortiz</h1>
-                <div class="role">Ph.D. Student in Astrophysics · Arizona State University · School of Earth and Space Exploration</div>
-                <div class="bio">
-                    I study the co-evolution of supermassive black holes and galaxies using X-ray surveys,
-                    JWST imaging, and multiwavelength SED fitting. My work spans X-ray AGN characterization,
-                    infrared sky-background measurements, and extragalactic science with space-based telescopes in the Optical and Infrared.
+    <section id="page-home" class="page">
+        <figure class="banner" data-image="abell-s1063">
+            <div class="frame"><img src="images/banner-home.webp" width="2600" height="1240" alt="Galaxy cluster Abell S1063, its light bending background galaxies into red arcs"></div>
+            <figcaption>Galaxy cluster Abell S1063, Webb NIRCam.</figcaption>
+        </figure>
+
+        <div class="column">
+            <div class="intro">
+                <div>
+                    <h1>Ralph Ortiz</h1>
+                    <p class="role">Ph.D. Student in Astrophysics<br>School of Earth and Space Exploration, Arizona State University</p>
+                    <p>
+                        I study the co-evolution of supermassive black holes and galaxies using X-ray surveys,
+                        JWST imaging, and multiwavelength SED fitting. My work spans X-ray AGN characterization,
+                        infrared sky-background measurements, and extragalactic science with space-based telescopes
+                        in the Optical and Infrared.
+                    </p>
+                    <p class="links">
+                        <a href="mailto:rortizii@asu.edu">Email</a>
+                        <a href="https://ui.adsabs.harvard.edu/search/q=orcid%3A0000-0002-6150-833X&amp;sort=date+desc" target="_blank">NASA ADS</a>
+                        <a href="https://scholar.google.com/citations?user=BLaj-vcAAAAJ&amp;hl=en" target="_blank">Google Scholar</a>
+                        <a href="https://orcid.org/0000-0002-6150-833X" target="_blank">ORCID</a>
+                        <a href="https://www.linkedin.com/in/rafaelortiziii/" target="_blank">LinkedIn</a>
+                    </p>
                 </div>
-                <div class="links-row">
-                    <a class="lnk" href="https://orcid.org/0000-0002-6150-833X" target="_blank" style="color:white;border-color:white;">
-                        <img src="orcid.png" alt="ORCID" style="height:18px;width:18px;vertical-align:middle;margin-right:5px;">ORCID
-                    </a>
-                    <a class="lnk" href="https://ui.adsabs.harvard.edu/search/q=orcid%3A0000-0002-6150-833X&sort=date+desc" target="_blank" style="color:white;border-color:white;">NASA ADS</a>
-                    <a class="lnk" href="https://www.linkedin.com/in/rafaelortiziii/" target="_blank" style="color:white;border-color:white;">
-                        <img src="linkedin.png" alt="LinkedIn" style="height:18px;width:18px;vertical-align:middle;margin-right:5px;">LinkedIn
-                    </a>
-                    <a class="lnk" href="mailto:rortizii@asu.edu" style="color:white;border-color:white;">Email</a>
-                    <a class="lnk" href="https://scholar.google.com/citations?user=BLaj-vcAAAAJ&hl=en" target="_blank" style="color:white;border-color:white;">
-                        <img src="google-scholar.png" alt="GoogleScholar" style="height:18px;width:18px;vertical-align:middle;margin-right:5px;">Google Scholar
-                    </a>
-                </div>
+                <img class="portrait" src="images/me.jpg" width="640" height="800" alt="Rafael Ortiz III">
             </div>
+
+            <h2>JWST programs</h2>
+            <ul class="programs">
+                <li><a href="#pearls">
+                    <span class="frame thumb" data-thumb="nep-field"></span>
+                    <span class="program-name"><b>PEARLS</b> Prime Extragalactic Areas for Reionization and Lensing Science</span>
+                    <span class="program-id">GTO 1176, 2738</span>
+                </a></li>
+                <li><a href="#dark-sky">
+                    <span class="frame thumb" data-thumb="ultra-deep-field"></span>
+                    <span class="program-name"><b>DARK-SKY</b> SKYSURF-IR, the infrared sky background</span>
+                    <span class="program-id">AR 4695</span>
+                </a></li>
+                <li><a href="#venus">
+                    <span class="frame thumb" data-thumb="macsj0454"></span>
+                    <span class="program-name"><b>VENUS</b> Vast Exploration for Nascent, Unexplored Sources</span>
+                    <span class="program-id">GO 6882</span>
+                </a></li>
+                <li><a href="#extreme">
+                    <span class="frame thumb" data-thumb="macs0416"></span>
+                    <span class="program-name"><b>EXTREME</b> Exploiting Transients of Extremely Magnified Events</span>
+                    <span class="program-id">GO 9969</span>
+                </a></li>
+                <li><a href="#cohorts">
+                    <span class="frame thumb" data-thumb="cosmic-horseshoe"></span>
+                    <span class="program-name"><b>COHORTS</b> Cosmic Horseshoe Transient Survey</span>
+                    <span class="program-id">GO 10417</span>
+                </a></li>
+            </ul>
         </div>
 
-        <div class="sec-title">Research Overview</div>
-        <p class="sec-sub">Three active programs in multiwavelength and high-redshift extragalactic astronomy</p>
-
-        <div class="proj-card" style="border-left:3px solid var(--orange);">
-            <div class="proj-header">
-                <span class="proj-icon">🔭</span>
-                <h3>JWST GTO Program ID 1176/2738 (PEARLS — Prime Extragalactic Areas for Reionization and Lensing Science)</h3>
-                <a href="https://sites.google.com/view/jwstpearls" target="_blank">Visit site ↗</a>
-            </div>
-            <div class="proj-tags">
-                <span class="ptag o">JWST NIRCam</span><span class="ptag o">AGN</span><span class="ptag o">Star-Formation</span>
-                <span class="ptag o">Lensing Clusters</span><span class="ptag o">High-Redshift</span><span class="ptag o">Time-Domain</span>
-                <span class="ptag o">Galaxy Quenching</span><span class="ptag o">Multiwavelength Surveys</span><span class="ptag o">Transients</span>
-                <span class="ptag o">Globular Clusters</span><span class="ptag o">Galaxy Evolution</span><span class="ptag o">Cosmic Noon</span>
-                <span class="ptag o">Dusty Star-Forming Galaxies</span>
-            </div>
+        <div class="gallery" aria-label="Images">
+            <figure class="wide" data-image="smacs0723"><figcaption>Webb’s First Deep Field, the cluster SMACS 0723. NIRCam.</figcaption></figure>
+            <figure data-image="lensed-spiral"><figcaption>A spiral galaxy bent into an Einstein ring by the elliptical in front of it. NIRCam and Hubble.</figcaption></figure>
+            <figure data-image="vv191"><figcaption>VV 191, two overlapping galaxies imaged by PEARLS. NIRCam and Hubble.</figcaption></figure>
+            <figure class="wide" data-image="el-gordo"><figcaption>El Gordo, a massive cluster seen 6.2 billion years after the Big Bang, imaged by PEARLS. NIRCam.</figcaption></figure>
         </div>
 
-        <div class="proj-card" style="border-left:3px solid var(--violet);">
-            <div class="proj-header">
-                <span class="proj-icon">🌌</span>
-                <h3>JWST AR Program ID 4695 (Project DARK-SKY / SKYSURF-IR)</h3>
-            </div>
-            <div class="proj-tags">
-                <span class="ptag v">JWST NIRCam/NIRISS</span><span class="ptag v">Extragalactic Background Light</span>
-                <span class="ptag v">Sky Surface Brightness</span><span class="ptag v">Zodiacal Light</span>
-                <span class="ptag v">Diffuse Light</span><span class="ptag v">Galaxy Counts</span>
-                <span class="ptag v">Calibration</span><span class="ptag v">JWST Pipeline</span><span class="ptag v">Astrophysical Backgrounds</span>
-            </div>
+        <div class="column">
+            <p class="fine-print" data-thumb-credits></p>
         </div>
-
-        <div class="proj-card" style="border-left:3px solid var(--red);">
-            <div class="proj-header">
-                <span class="proj-icon">🪐</span>
-                <h3>JWST GTO Program ID 6882 (VENUS — Vast Exploration of Nascent, Unexplored Sources)</h3>
-                <a href="https://jwst-venus.github.io/" target="_blank">Visit site ↗</a>
-            </div>
-            <div class="proj-tags">
-                <span class="ptag r">Gravitational Lensing</span><span class="ptag r">Little Red Dots</span>
-                <span class="ptag r">High Redshift</span><span class="ptag r">UV Luminosity Function</span>
-                <span class="ptag r">Supermassive Black Holes</span><span class="ptag r">Cosmic Reionization</span>
-                <span class="ptag r">Time Domain</span><span class="ptag r">Clumpy Star Formation</span><span class="ptag r">Galaxy Clusters</span>
-            </div>
-        </div>
-    </div>
+    </section>
 
     <!-- RESEARCH -->
-    <div id="page-research" class="page">
-        <div class="sec-title">Research</div>
-        <p class="sec-sub">Three active programs in multiwavelength and high-redshift extragalactic astronomy</p>
+    <section id="page-research" class="page" hidden>
+        <figure class="banner" data-image="nep-field">
+            <div class="frame"><img src="images/banner-research.webp" width="2600" height="637" alt="Thousands of small galaxies in the North Ecliptic Pole Time-Domain Field"></div>
+            <figcaption>Part of the North Ecliptic Pole Time-Domain Field, Webb NIRCam and Hubble.</figcaption>
+        </figure>
 
-        <div class="proj-card" style="border-left:3px solid var(--orange);">
-            <div class="proj-header">
-                <span class="proj-icon">🔭</span>
-                <h3>JWST PEARLS</h3>
-                <a href="https://sites.google.com/view/jwstpearls" target="_blank">jwstpearls ↗</a>
-            </div>
-            <p>PEARLS is a JWST Guaranteed Time Observation (GTO) program (PI: R. Windhorst, ASU) imaging
-            multiple deep fields — including the North Ecliptic Pole Time-Domain Field, MACS-0416, and
-            El Gordo — in up to eight NIRCam bands. My contributions include identifying and characterizing
+        <div class="column">
+        <h1>Research</h1>
+        <p class="lede">Multiwavelength and high-redshift extragalactic astronomy with JWST</p>
+
+        <article class="project" id="pearls">
+            <h2>PEARLS</h2>
+            <p class="project-meta">
+                JWST GTO 1176, 2738. PI: R. Windhorst (ASU).
+                <a href="https://sites.google.com/view/jwstpearls" target="_blank">Project site</a>
+            </p>
+            <figure class="whole" data-image="nep-field"><figcaption>The North Ecliptic Pole Time-Domain Field. NIRCam and Hubble.</figcaption></figure>
+            <p>PEARLS is a JWST Guaranteed Time Observation (GTO) program imaging
+            multiple deep fields, including the North Ecliptic Pole Time-Domain Field, MACS-0416, and
+            El Gordo, in up to eight NIRCam bands. My contributions include identifying and characterizing
             Seyfert galaxies in the JWST NEP TDF with central point-like emission from the AGN, cross-matching
             X-ray and radio sources with UV-Optical-IR counterparts from space- and ground-based data, and SED
             fitting with CIGALE to constrain AGN and host-galaxy properties across cosmic time.
             I am also a "Builder" due to my contributions to the data pipeline and processing.</p>
-            <div class="proj-tags">
-                <span class="ptag o">CIGALE</span><span class="ptag o">Chandra</span><span class="ptag o">XMM-Newton</span>
-                <span class="ptag o">NIRCam</span><span class="ptag o">NEP-TDF</span><span class="ptag o">High-z AGN</span>
+            <div class="pair">
+                <figure data-image="el-gordo"><figcaption>El Gordo, the most massive cluster known at its distance. NIRCam.</figcaption></figure>
+                <figure data-image="sn-h0pe"><figcaption>SN H0pe, one Type Ia supernova seen three times (circled) in a lensed galaxy. NIRCam.</figcaption></figure>
             </div>
-        </div>
+            <p class="topics">Topics: high-z AGN, star formation, lensing clusters, time domain and transients,
+            galaxy quenching, globular clusters, galaxy evolution, cosmic noon, dusty star-forming galaxies.
+            Data and tools: NIRCam, Chandra, XMM-Newton, CIGALE.</p>
+        </article>
 
-        <div class="proj-card" style="border-left:3px solid var(--violet);">
-            <div class="proj-header">
-                <span class="proj-icon">🌌</span>
-                <h3>Project DARK-SKY / SKYSURF-IR</h3>
-            </div>
-            <p>Building on the HST SKYSURF legacy project, DARK-SKY (JWST Cycle 3 AR, PI: R. Windhorst) analyzes
+        <article class="project" id="dark-sky">
+            <h2>DARK-SKY / SKYSURF-IR</h2>
+            <p class="project-meta">JWST AR 4695, Cycle 3. PI: R. Windhorst (ASU).</p>
+            <figure class="crop" data-image="ultra-deep-field"><figcaption>The Hubble Ultra Deep Field with NIRCam and MIRI. DARK-SKY measures the faint light between the galaxies.</figcaption></figure>
+            <p>Building on the HST SKYSURF legacy project, DARK-SKY analyzes
             &gt;60,000 NIRCam and NIRISS images across 100 independent JWST fields to measure the absolute
             0.9–5.0 μm sky surface brightness and set competitive limits on diffuse Extragalactic Background
             Light (EBL). My role involves spearheading the processing of the entire JWST NIRCam/NIRISS database
             up to October 2024, which includes calibrating individual exposure files and producing single-visit mosaics.
             In addition, I produced panchromatic sky-surface brightness measurements, Zodiacal Light and Diffuse
             Galactic Light modeling, and data quality assessment.</p>
-            <div class="proj-tags">
-                <span class="ptag v">JWST NIRCam</span><span class="ptag v">NIRISS</span><span class="ptag v">Zodiacal Light</span>
-                <span class="ptag v">DGL</span><span class="ptag v">EBL</span><span class="ptag v">ProFound</span><span class="ptag v">Sky-SB Calibration</span>
-            </div>
-        </div>
+            <p class="topics">Topics: extragalactic background light, sky surface brightness, zodiacal light,
+            diffuse galactic light, galaxy counts, calibration, astrophysical backgrounds.
+            Data and tools: NIRCam, NIRISS, JWST Pipeline, ProFound.</p>
+        </article>
 
-        <div class="proj-card" style="border-left:3px solid var(--red);">
-            <div class="proj-header">
-                <span class="proj-icon">🪐</span>
-                <h3>JWST VENUS — Very Early and Nascent Universe Survey</h3>
-                <a href="https://jwst-venus.github.io/" target="_blank">jwst-venus ↗</a>
-            </div>
-            <p>VENUS (PIs: S. Fujimoto, U. Toronto &amp; D. Coe, STScI) is a JWST survey with 150+ international
+        <article class="project" id="venus">
+            <h2>VENUS</h2>
+            <p class="project-meta">
+                JWST GO 6882. PIs: S. Fujimoto (U. Toronto) and D. Coe (STScI).
+                <a href="https://jwst-venus.github.io/" target="_blank">Project site</a>
+            </p>
+            <figure class="crop" data-image="macsj0454"><figcaption>Lensed arcs in the cluster MACS J0454.1−0300, made in part with VENUS data. NIRCam and Hubble.</figcaption></figure>
+            <p>VENUS is a JWST survey with 150+ international
             members targeting galaxy formation at z ≳ 14 through gravitational lensing. The program probes
             ultra-faint galaxies down to M<sub>UV</sub> ≃ −12, conducts the first systematic census of
             low-mass black holes (down to ~10<sup>5</sup> M<sub>⊙</sub>) in the early universe, and opens
             a time-domain window on lensed stars and supernovae at z ≳ 5. Observations are ongoing with a
             first data release anticipated in late 2026.</p>
-            <div class="proj-tags">
-                <span class="ptag r">Gravitational Lensing</span><span class="ptag r">z ≳ 14</span>
-                <span class="ptag r">UV Luminosity Function</span><span class="ptag r">Low-Mass Black Holes</span>
-                <span class="ptag r">Cosmic Reionization</span><span class="ptag r">Lensed Stars</span><span class="ptag r">Time Domain</span>
-            </div>
-        </div>
-    </div>
+            <p class="topics">Topics: gravitational lensing, galaxy clusters, little red dots, UV luminosity function,
+            supermassive and low-mass black holes, cosmic reionization, lensed stars, time domain,
+            clumpy star formation.</p>
+        </article>
 
-    <!-- PUBLICATIONS -->
-    <div id="page-publications" class="page">
-        <div class="sec-title">Publications</div>
-        <p class="sec-sub">
-            Auto-updated via NASA ADS &nbsp;·&nbsp;
-            ORCID <a href="https://orcid.org/0000-0002-6150-833X" target="_blank" style="color:var(--blue)">0000-0002-6150-833X</a>
-            &nbsp;·&nbsp; Click any card to open on ADS
+        <article class="project" id="extreme">
+            <h2>EXTREME</h2>
+            <p class="project-meta">
+                JWST GO 9969, Cycle 5. PI: J. M. Diego (IFCA). Co-PI: G. Bernstein (U. Pennsylvania).
+                <a href="https://www.stsci.edu/jwst-program-info/program/?program=9969" target="_blank">STScI program page</a>
+            </p>
+            <div class="pair star">
+                <figure data-image="macs0416"><figcaption>MACS0416, the cluster EXTREME is monitoring. NIRCam and Hubble.</figcaption></figure>
+                <figure data-image="mothra"><figcaption>Mothra, one star behind MACS0416 magnified at least 4,000 times.</figcaption></figure>
+            </div>
+            <p>EXTREME returns to the lensing cluster MACS J0416.1−2403 about every 10 days with NIRCam,
+            through its late 2026 to early 2027 visibility window, to catch individual stars at z ≈ 1 as they
+            are briefly magnified by factors of thousands. The number and positions of these microlensing events
+            measure the most luminous stars in two lensed galaxies, may reveal the first Cepheids at z ≈ 1, and
+            test alternatives to standard cold dark matter, including primordial black holes and wave dark matter.
+            I am a Co-Investigator in charge of the data processing and reduction that produces the program's mosaics.</p>
+            <p class="topics">Topics: lensed stars, microlensing, transients, Cepheids, dark matter, galaxy clusters.
+            Data: NIRCam.</p>
+        </article>
+
+        <article class="project" id="cohorts">
+            <h2>COHORTS</h2>
+            <p class="project-meta">
+                JWST GO 10417, Cycle 5. PI: S. K. Li (IFCA). Co-PI: J. M. Diego (IFCA).
+                <a href="https://www.stsci.edu/jwst-program-info/program/?program=10417" target="_blank">STScI program page</a>
+            </p>
+            <figure data-image="cosmic-horseshoe"><figcaption>The Cosmic Horseshoe seen by Hubble. COHORTS will observe it with NIRCam.</figcaption></figure>
+            <p>COHORTS, the Cosmic Horseshoe Transient Survey, will search for lensed stars in a galaxy-galaxy
+            strong lens for the first time. Two deep NIRCam visits about 30 days apart, planned for spring 2027,
+            target the Cosmic Horseshoe, a starburst galaxy at z = 2.4. The transients they reveal will help measure
+            the stellar initial mass function at cosmic noon and test the nature of dark matter.
+            I am in charge of the data processing and reduction that produces the program's mosaics.</p>
+            <p class="topics">Topics: lensed stars, galaxy-galaxy lensing, transients, initial mass function,
+            cosmic noon, dark matter. Data: NIRCam.</p>
+        </article>
+        </div>
+    </section>
+
+    <!-- PUBLICATIONS (filled in by js/site.js) -->
+    <section id="page-publications" class="page" hidden>
+        <figure class="banner" data-image="el-gordo">
+            <div class="frame"><img src="images/banner-publications.webp" width="2600" height="923" alt="Part of the galaxy cluster El Gordo"></div>
+            <figcaption>Part of the galaxy cluster El Gordo, Webb NIRCam.</figcaption>
+        </figure>
+
+        <div class="column">
+        <h1>Publications</h1>
+        <p class="lede">
+            Updated daily from NASA ADS and arXiv.
+            ORCID <a href="https://orcid.org/0000-0002-6150-833X" target="_blank">0000-0002-6150-833X</a>
         </p>
 
-        <div class="stats-row">
-            <div class="stat"><div class="stat-n" id="s-n">—</div><div class="stat-l">Publications</div></div>
-            <div class="stat"><div class="stat-n" id="s-ax">—</div><div class="stat-l">arXiv Preprints</div></div>
-            <div class="stat"><div class="stat-n" id="s-r">—</div><div class="stat-l">Refereed</div></div>
-            <div class="stat"><div class="stat-n" id="s-fa">—</div><div class="stat-l">First Author</div></div>
-            <div class="stat"><div class="stat-n" id="s-c">—</div><div class="stat-l">Citations</div></div>
-            <div class="stat"><div class="stat-n" id="s-fc">—</div><div class="stat-l">1st-Author Cites</div></div>
-            <div class="stat"><div class="stat-n" id="s-h">—</div><div class="stat-l">h-index</div></div>
-            <div class="stat"><div class="stat-n" id="s-i10">—</div><div class="stat-l">i10-index</div></div>
-            <div class="stat"><div class="stat-n" id="s-hfa">—</div><div class="stat-l">h-index (1st Author)</div></div>
-            <div class="stat"><div class="stat-n" id="s-coauth">—</div><div class="stat-l"># Co-authors</div></div>
+        <dl class="stats">
+            <div><dt>Publications</dt><dd data-ads-stat="total_papers">—</dd></div>
+            <div><dt>Refereed</dt><dd data-ads-stat="refereed_papers">—</dd></div>
+            <div><dt>First author</dt><dd data-ads-stat="first_author_papers">—</dd></div>
+            <div><dt>arXiv preprints</dt><dd data-arxiv-stat="total_preprints">—</dd></div>
+            <div><dt>Co-authors</dt><dd data-ads-stat="total_coauthors">—</dd></div>
+            <div><dt>Citations</dt><dd data-ads-stat="total_citations">—</dd></div>
+            <div><dt>First-author citations</dt><dd data-ads-stat="first_author_citations">—</dd></div>
+            <div><dt>h-index</dt><dd data-ads-stat="h_index">—</dd></div>
+            <div><dt>First-author h-index</dt><dd data-ads-stat="h_index_first_author">—</dd></div>
+            <div><dt>i10-index</dt><dd data-ads-stat="i10_index">—</dd></div>
+        </dl>
+
+        <div class="filters" role="group" aria-label="Filter publications">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="first" aria-pressed="false">First author</button>
+            <button type="button" data-filter="refereed" aria-pressed="false">Refereed</button>
+            <button type="button" data-filter="arxiv" aria-pressed="false">arXiv preprints</button>
         </div>
 
-        <div class="pub-bar">
-            <div style="display:flex;gap:.45rem">
-                <button class="fbtn on" onclick="filt('all',this)">All</button>
-                <button class="fbtn"    onclick="filt('fa',this)">First Author</button>
-                <button class="fbtn"    onclick="filt('ref',this)">Refereed</button>
-                <button class="fbtn"    onclick="filt('arxiv',this)">arXiv Preprints</button>
-            </div>
-            <div class="pub-spin" id="pub-spin">
-                <span class="spin"></span><span>Loading…</span>
-            </div>
+        <p id="pub-status" role="status"></p>
+        <div id="pub-list"></div>
+        <p id="pub-updated" class="fine-print"></p>
+        <p class="fine-print" data-thumb-credits></p>
         </div>
-
-        <div class="pub-list" id="pub-list"></div>
-        <div class="updated" id="pub-updated"></div>
-    </div>
+    </section>
 
     <!-- CV -->
-    <div id="page-cv" class="page">
-        <div class="sec-title">CV</div>
-        <p class="sec-sub">Academic background and skills</p>
+    <section id="page-cv" class="page" hidden>
+        <figure class="banner" data-image="smacs0723">
+            <div class="frame"><img src="images/banner-cv.webp" width="2600" height="895" alt="A bright star and lensed arcs in the galaxy cluster SMACS 0723"></div>
+            <figcaption>Part of Webb’s First Deep Field, SMACS 0723, Webb NIRCam.</figcaption>
+        </figure>
 
-        <div class="cv-block">
-            <h3>Education</h3>
-            <div class="cv-row">
-                <div class="cv-yr">2024 – Present</div>
-                <div class="cv-body">
-                    <h4>Ph.D. Astrophysics</h4>
-                    <p>Arizona State University · School of Earth and Space Exploration · Tempe, AZ</p>
-                </div>
-            </div>
-        </div>
+        <div class="column">
+        <h1>CV</h1>
 
-        <div class="cv-block">
-            <h3>Research</h3>
-            <div class="cv-row">
-                <div class="cv-yr">2021 – Present</div>
-                <div class="cv-body">
-                    <h4>Research Assistant — ASU SESE</h4>
-                    <p>X-ray AGN multiwavelength analysis · CIGALE SED fitting · JWST PEARLS · SKYSURF-IR data processing · JWST VENUS</p>
-                </div>
-            </div>
-        </div>
+        <h2>Education</h2>
+        <dl class="cv">
+            <dt>2024 – Present</dt>
+            <dd>
+                <strong>Ph.D. Astrophysics</strong>
+                Arizona State University, School of Earth and Space Exploration, Tempe, AZ
+            </dd>
+        </dl>
 
-        <div class="cv-block">
-            <h3>Surveys &amp; Collaborations</h3>
-            <div class="cv-row">
-                <div class="cv-yr">GTO</div>
-                <div class="cv-body">
-                    <h4>JWST PEARLS</h4>
-                    <p>Prime Extragalactic Areas for Reionization and Lensing Science · PI: R. Windhorst (ASU)</p>
-                </div>
-            </div>
-            <div class="cv-row">
-                <div class="cv-yr">AR</div>
-                <div class="cv-body">
-                    <h4>JWST DARK-SKY / SKYSURF-IR</h4>
-                    <p>Archival Legacy Calibration · PI: R. Windhorst (ASU) · Constraining diffuse EBL · Astrophysical Backgrounds</p>
-                </div>
-            </div>
-            <div class="cv-row">
-                <div class="cv-yr">GTO</div>
-                <div class="cv-body">
-                    <h4>JWST VENUS</h4>
-                    <p>Very Exploration of Nascent, Unexplored Sources · PIs: S. Fujimoto (U. Toronto) &amp; D. Coe (STScI) · Galaxy formation at z ≳ 14</p>
-                </div>
-            </div>
-        </div>
+        <h2>Research</h2>
+        <dl class="cv">
+            <dt>2021 – Present</dt>
+            <dd>
+                <strong>Research Assistant, ASU SESE</strong>
+                X-ray AGN multiwavelength analysis, CIGALE SED fitting, JWST PEARLS, SKYSURF-IR data processing, JWST VENUS,
+                data reduction and mosaics for JWST EXTREME and COHORTS
+            </dd>
+        </dl>
 
-        <div class="cv-block">
-            <h3>Technical Skills</h3>
-            <div class="skill-grid">
-                <div class="skill-box"><h4>Programming</h4><span class="stag">Python</span><span class="stag">Command Line</span><span class="stag">LaTeX</span></div>
-                <div class="skill-box"><h4>Libraries</h4><span class="stag">Astropy</span><span class="stag">NumPy</span><span class="stag">Matplotlib</span><span class="stag">SciPy</span></div>
-                <div class="skill-box"><h4>Astronomy Tools</h4><span class="stag">CIGALE</span><span class="stag">DS9</span><span class="stag">Galfit</span><span class="stag">JWST Pipeline</span></div>
-            </div>
-        </div>
+        <h2>Surveys and collaborations</h2>
+        <dl class="cv">
+            <dt>GTO 1176, 2738</dt>
+            <dd>
+                <strong>JWST PEARLS</strong>
+                Prime Extragalactic Areas for Reionization and Lensing Science. PI: R. Windhorst (ASU)
+            </dd>
+            <dt>AR 4695</dt>
+            <dd>
+                <strong>JWST DARK-SKY / SKYSURF-IR</strong>
+                Archival Legacy Calibration, constraining diffuse EBL and astrophysical backgrounds. PI: R. Windhorst (ASU)
+            </dd>
+            <dt>GO 6882</dt>
+            <dd>
+                <strong>JWST VENUS</strong>
+                Vast Exploration for Nascent, Unexplored Sources, galaxy formation at z ≳ 14. PIs: S. Fujimoto (U. Toronto) and D. Coe (STScI)
+            </dd>
+            <dt>GO 9969</dt>
+            <dd>
+                <strong>JWST EXTREME</strong>
+                Exploiting Transients of Extremely Magnified Events, lensed stars at z ≈ 1. Co-Investigator, in charge of data reduction and mosaics. PI: J. M. Diego (IFCA)
+            </dd>
+            <dt>GO 10417</dt>
+            <dd>
+                <strong>JWST COHORTS</strong>
+                Cosmic Horseshoe Transient Survey, lensed stars at z = 2.4. In charge of data reduction and mosaics. PI: S. K. Li (IFCA)
+            </dd>
+        </dl>
 
-        <div style="margin-top:2rem">
-            <a href="https://ui.adsabs.harvard.edu/search/q=orcid%3A0000-0002-6150-833X&sort=date+desc" target="_blank" class="lnk">📄 Full publication list on NASA ADS</a>
+        <h2>Technical skills</h2>
+        <dl class="cv">
+            <dt>Programming</dt>
+            <dd>Python, Command Line, LaTeX</dd>
+            <dt>Libraries</dt>
+            <dd>Astropy, NumPy, Matplotlib, SciPy</dd>
+            <dt>Astronomy tools</dt>
+            <dd>CIGALE, DS9, Galfit, JWST Pipeline</dd>
+        </dl>
+
+        <p><a href="https://ui.adsabs.harvard.edu/search/q=orcid%3A0000-0002-6150-833X&amp;sort=date+desc" target="_blank">Full publication list on NASA ADS</a></p>
         </div>
-    </div>
+    </section>
 
     <!-- CONTACT -->
-    <div id="page-contact" class="page">
-        <div class="sec-title">Contact</div>
-        <p class="sec-sub">Collaborations and inquiries welcome</p>
-        <div class="contact-grid">
-            <div class="ccard">
-                <h3>Address</h3>
-                <p>School of Earth and Space Exploration</p>
-                <p>Arizona State University</p>
-                <p>Tempe, AZ 85287</p>
-            </div>
-            <div class="ccard">
-                <h3>Email</h3>
-                <p><a href="mailto:rortizii@asu.edu">rortizii@asu.edu</a></p>
-            </div>
-            <div class="ccard">
-                <h3>Profiles</h3>
-                <p><a href="https://orcid.org/0000-0002-6150-833X" target="_blank">ORCID 0000-0002-6150-833X</a></p>
-                <p><a href="https://ui.adsabs.harvard.edu/search/q=orcid%3A0000-0002-6150-833X&sort=date+desc" target="_blank">NASA ADS</a></p>
-                <p><a href="https://www.linkedin.com/in/rafaelortiziii/" target="_blank">LinkedIn</a></p>
-            </div>
+    <section id="page-contact" class="page" hidden>
+        <figure class="banner" data-image="vv191">
+            <div class="frame"><img src="images/banner-contact.webp" width="2600" height="1064" alt="The overlapping elliptical and spiral galaxies of VV 191"></div>
+            <figcaption>Galaxy pair VV 191, Webb NIRCam and Hubble.</figcaption>
+        </figure>
+
+        <div class="column">
+        <h1>Contact</h1>
+        <p class="lede">Collaborations and inquiries welcome</p>
+
+        <dl class="cv">
+            <dt>Email</dt>
+            <dd><a href="mailto:rortizii@asu.edu">rortizii@asu.edu</a></dd>
+            <dt>Address</dt>
+            <dd>
+                School of Earth and Space Exploration<br>
+                Arizona State University<br>
+                Tempe, AZ 85287
+            </dd>
+            <dt>Profiles</dt>
+            <dd>
+                <a href="https://orcid.org/0000-0002-6150-833X" target="_blank">ORCID 0000-0002-6150-833X</a><br>
+                <a href="https://ui.adsabs.harvard.edu/search/q=orcid%3A0000-0002-6150-833X&amp;sort=date+desc" target="_blank">NASA ADS</a><br>
+                <a href="https://www.linkedin.com/in/rafaelortiziii/" target="_blank">LinkedIn</a>
+            </dd>
+        </dl>
         </div>
-    </div>
+    </section>
 
-</div>
+</main>
 
-<script>
-function go(name) {
-    document.querySelectorAll('.page').forEach(p => p.classList.remove('on'));
-    document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('on'));
-    document.getElementById('page-' + name).classList.add('on');
-    document.getElementById('nb-' + name).classList.add('on');
-
-    if (name === 'publications') {
-        if (!window._pubLoaded) {
-            loadPubs();
-        } else {
-            render();
-        }
-    }
-
-    const bg = document.getElementById('parallax-bg');
-    if (name === 'publications') {
-        bg.style.transform  = 'none';
-        bg.style.transition = 'none';
-        window._parallaxPaused = true;
-    } else {
-        window._parallaxPaused = false;
-    }
-}
-
-go('home');
-
-let papers = [], arxivPapers = [], curFilter = 'all';
-window._pubLoaded = false;
-
-function loadPubs() {
-    window._pubLoaded = true;
-    setSpin('<span class="spin"></span><span>Loading…</span>');
-
-    Promise.allSettled([
-        fetch('publications.json?_=' + Date.now()).then(r => { if (!r.ok) throw r.status; return r.json(); }),
-        fetch('arxiv_preprints.json?_=' + Date.now()).then(r => { if (!r.ok) throw r.status; return r.json(); })
-    ]).then(([pubResult, arxivResult]) => {
-
-        if (pubResult.status === 'fulfilled') {
-            papers = pubResult.value.papers || [];
-            setStats(pubResult.value.stats, pubResult.value.meta);
-        } else {
-            setSpin('⚠️ publications.json not found — run fetch_publications.py first.');
-            return;
-        }
-
-        if (arxivResult.status === 'fulfilled') {
-            arxivPapers = arxivResult.value.papers || [];
-            setArxivStats(arxivResult.value.stats);
-        }
-
-        render();
-        setSpin('');
-    });
-}
-
-function setStats(s, m) {
-    if (!s) return;
-    document.getElementById('s-n').textContent      = s.total_papers           ?? '—';
-    document.getElementById('s-r').textContent      = s.refereed_papers        ?? '—';
-    document.getElementById('s-fa').textContent     = s.first_author_papers    ?? '—';
-    document.getElementById('s-c').textContent      = s.total_citations        ?? '—';
-    document.getElementById('s-fc').textContent     = s.first_author_citations ?? '—';
-    document.getElementById('s-h').textContent      = s.h_index                ?? '—';
-    document.getElementById('s-i10').textContent    = s.i10_index              ?? '—';
-    document.getElementById('s-hfa').textContent    = s.h_index_first_author   ?? '—';
-    document.getElementById('s-coauth').textContent = s.total_coauthors        ?? '—';
-    if (m && m.updated) {
-        const d = new Date(m.updated);
-        document.getElementById('pub-updated').textContent =
-            'Last updated ' + d.toUTCString() + ' · ' + (m.source || 'NASA ADS');
-    }
-}
-
-function setArxivStats(s) {
-    if (!s) return;
-    document.getElementById('s-ax').textContent = s.total_preprints ?? '—';
-}
-
-function filt(f, btn) {
-    curFilter = f;
-    document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('on'));
-    btn.classList.add('on');
-    render();
-}
-
-function render() {
-    const el = document.getElementById('pub-list');
-
-    if (curFilter === 'arxiv') {
-        if (!arxivPapers.length) {
-            el.innerHTML = '<div style="color:var(--muted);padding:2rem;text-align:center;font-size:.88rem">No arXiv preprints loaded — run <code>python scripts/fetch_arxiv.py</code> then push.</div>';
-            return;
-        }
-        el.innerHTML = arxivPapers.map(p => arxivCard(p)).join('');
-        return;
-    }
-
-    let list = papers;
-    if (curFilter === 'fa')  list = list.filter(p => p.first_author);
-    if (curFilter === 'ref') list = list.filter(p => p.refereed);
-
-    if (curFilter === 'all' && arxivPapers.length) {
-        const adsArxivIds = new Set(papers.map(p => p.arxiv).filter(Boolean));
-        const onlyPreprints = arxivPapers.filter(p => !adsArxivIds.has(p.arxiv_id));
-        el.innerHTML = list.map(p => card(p)).join('') +
-                       onlyPreprints.map(p => arxivCard(p)).join('');
-        return;
-    }
-
-    if (!list.length) {
-        el.innerHTML = '<div style="color:var(--muted);padding:2rem;text-align:center;font-size:.88rem">No papers match this filter.</div>';
-        return;
-    }
-    el.innerHTML = list.map(p => card(p)).join('');
-}
-
-function card(p) {
-    const adsUrl = p.bibcode
-        ? 'https://ui.adsabs.harvard.edu/abs/' + encodeURIComponent(p.bibcode)
-        : 'https://ui.adsabs.harvard.edu/search/q=orcid%3A0000-0002-6150-833X&sort=date+desc';
-    const auth = fmtAuth(p.authors);
-    const bfa  = p.first_author ? '<span class="bdg b-fa">First Author</span>' : '';
-    const bref = p.refereed     ? '<span class="bdg b-ref">Refereed</span>'    : '';
-    const bcit = p.citations    ? '<span class="bdg b-cit">' + p.citations + ' cite' + (p.citations !== 1 ? 's' : '') + '</span>' : '';
-    const pills = [];
-    if (p.arxiv) pills.push('arXiv:' + p.arxiv);
-    if (p.doi)   pills.push('DOI');
-    const pillsHtml = pills.map(t => '<span class="pill">' + t + '</span>').join('');
-    return '<a class="pub-card' + (p.first_author ? ' fa' : '') + '" href="' + adsUrl + '" target="_blank">' +
-        '<div class="pub-title">' + p.title + '</div>' +
-        '<div class="pub-auth">' + auth + '</div>' +
-        '<div class="pub-meta">' +
-            '<span class="pub-jnl">' + p.journal + '</span>' +
-            '<span class="pub-yr">(' + p.year + ')</span>' +
-            bfa + bref + bcit +
-        '</div>' +
-        '<div class="pub-footer">' + pillsHtml + '<span class="ads-hint">Open in ADS ↗</span></div>' +
-    '</a>';
-}
-
-function arxivCard(p) {
-    const auth  = fmtAuth(p.authors);
-    const bfa   = p.first_author ? '<span class="bdg b-fa">First Author</span>' : '';
-    const bjref = p.journal_ref
-        ? '<span class="bdg b-ref">Published</span>'
-        : '<span class="bdg" style="background:rgba(251,146,60,.1);color:var(--orange);border:1px solid rgba(251,146,60,.2)">Preprint</span>';
-    const pills = ['arXiv:' + p.arxiv_id];
-    if (p.doi) pills.push('DOI');
-    if (p.primary_category) pills.push(p.primary_category);
-    const pillsHtml = pills.map(t => '<span class="pill">' + t + '</span>').join('');
-    return '<a class="pub-card' + (p.first_author ? ' fa' : '') + '" href="' + p.arxiv_url + '" target="_blank">' +
-        '<div class="pub-title">' + p.title + '</div>' +
-        '<div class="pub-auth">' + auth + '</div>' +
-        '<div class="pub-meta">' +
-            '<span class="pub-jnl">' + (p.journal_ref || 'arXiv preprint') + '</span>' +
-            '<span class="pub-yr">(' + p.year + ')</span>' +
-            bfa + bjref +
-        '</div>' +
-        '<div class="pub-footer">' + pillsHtml + '<span class="ads-hint">Open on arXiv ↗</span></div>' +
-    '</a>';
-}
-
-function fmtAuth(a) {
-    if (!a || !a.length) return '';
-    const hl = s => {
-        const l = s.toLowerCase();
-        return (l.includes('ortiz') && (l.includes('r') || l.includes('iii')))
-            ? '<span class="me">' + s + '</span>' : s;
-    };
-    const list = Array.isArray(a) ? a : [a];
-    return (list.length <= 7 ? list : list.slice(0, 7))
-        .map(hl).join(', ') + (list.length > 7 ? ', <em>et al.</em>' : '');
-}
-
-function setSpin(msg) {
-    const el = document.getElementById('pub-spin');
-    el.innerHTML = msg || '';
-}
-</script>
-
-<script>
-(function() {
-    var lastY = 0, ticking = false;
-    function update(y) {
-        if (window._parallaxPaused) return;
-        var bg = document.getElementById('parallax-bg');
-        if (bg) bg.style.transform = 'translateY(' + (y * 0.30) + 'px)';
-    }
-    window.addEventListener('scroll', function() {
-        lastY = window.scrollY;
-        if (!ticking) {
-            window.requestAnimationFrame(function() { update(lastY); ticking = false; });
-            ticking = true;
-        }
-    }, { passive: true });
-})();
-</script>
+<dialog id="lightbox" aria-label="Enlarged image">
+    <img alt="">
+    <p></p>
+    <button type="button" autofocus>Close</button>
+</dialog>
 
 </body>
 </html>

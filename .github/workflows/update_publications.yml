@@ -6,8 +6,8 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - "scripts/fetch_publications.py"
-      - "scripts/fetch_arxiv.py"
+      - "scripts/**"
+      - "requirements.txt"
 
 jobs:
   update:
@@ -24,7 +24,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install dependencies
-        run: pip install requests
+        run: pip install -r requirements.txt
 
       - name: Fetch publications from NASA ADS
         env:
